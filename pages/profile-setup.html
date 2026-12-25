@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your profile</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/extra.css">
+</head>
+<body>
+  <div class="app setup">
+    <div class="wizard">
+      <div class="wizard-top"><span class="logo-text">SkillLink</span><button type="button" class="no" data-theme-toggle>Light theme</button></div>
+      <p class="soft" id="progress" aria-live="polite"></p>
+      <ol class="stepper"><li><b>1</b><span>Photo</span></li><li><b>2</b><span>About you</span></li><li><b>3</b><span>Skills</span></li><li><b>4</b><span>Availability</span></li></ol>
+      <form id="setup" class="panel-box" novalidate><section data-step><header><h1>Add a profile photo</h1><p class="soft">This step is optional.</p></header><div class="center"><img class="big-photo" id="preview" src="../assets/images/me.svg" alt="Your profile picture"></div><p class="soft center-text" id="photo-status" role="status"></p><div class="two"><button type="button" class="no" id="skip">Skip</button><div class="add-wrap" id="add-wrap"><button type="button" class="yes wide-btn" id="add">Add Photo</button></div></div></section><section data-step><header><h1>About you</h1><p class="soft">Fields marked * are required.</p></header><div class="f"><label for="name">Full name <span class="req">*</span></label><input id="name" type="text" placeholder="Full Name" required maxlength="100"><p class="err" id="name-err" role="alert"></p></div><div class="f"><label for="university">University or college <span class="req">*</span></label><input id="university" type="text" placeholder="" required maxlength="100"><p class="err" id="university-err" role="alert"></p></div><div class="f"><label for="course">Course of study <span class="req">*</span></label><input id="course" type="text" placeholder="" required maxlength="100"><p class="err" id="course-err" role="alert"></p></div><div class="pair"><div class="f"><label for="country">Country <span class="req">*</span></label><input id="country" type="text" placeholder="Search countries" required maxlength="100"><p class="err" id="country-err" role="alert"></p></div><div class="f"><label for="city">City <span class="req">*</span></label><input id="city" type="text" placeholder="" required maxlength="100"><p class="err" id="city-err" role="alert"></p></div></div><div class="two"><button type="button" class="no" data-back>Back</button><button type="submit" class="yes">Continue</button></div></section><section data-step><header><h1>Your skills</h1><p class="soft">Separate skills with commas.</p></header><div class="f"><label for="offer">Skills you can teach <span class="req">*</span></label><input id="offer" type="text" placeholder="e.g. Excel, Python" required maxlength="100"><p class="err" id="offer-err" role="alert"></p></div><div class="f"><label for="learn">Skills you want to learn <span class="req">*</span></label><input id="learn" type="text" placeholder="e.g. UI/UX Design, React" required maxlength="100"><p class="err" id="learn-err" role="alert"></p></div><div class="two"><button type="button" class="no" data-back>Back</button><button type="submit" class="yes">Continue</button></div></section><section data-step><header><h1>Availability</h1><p class="soft">So matches know when and how to meet.</p></header><fieldset><legend>When are you free? <span class="req">*</span></legend><div class="choices"><label class="choice"><input type="checkbox" name="free" value="Weekday mornings"><span>Weekday mornings</span></label><label class="choice"><input type="checkbox" name="free" value="Weekday evenings"><span>Weekday evenings</span></label><label class="choice"><input type="checkbox" name="free" value="Weekends"><span>Weekends</span></label></div><p class="err" id="free-err" role="alert"></p></fieldset><fieldset><legend>How do you like to meet? <span class="req">*</span></legend><div class="choices"><label class="choice"><input type="checkbox" name="meet" value="Online"><span>Online</span></label><label class="choice"><input type="checkbox" name="meet" value="In person"><span>In person</span></label></div><p class="err" id="meet-err" role="alert"></p></fieldset><div class="f"><label for="languages">Languages <span class="soft">(optional)</span></label><input id="languages" type="text" placeholder="e.g. English, French"  maxlength="100"><p class="err" id="languages-err" role="alert"></p></div><div class="two"><button type="button" class="no" data-back>Back</button><button type="submit" class="yes">Finish</button></div></section></form>
+    </div>
+  </div>
+  <script src="../js/students.js"></script>
+  <script src="../js/account.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/photo.js"></script>
+  <script src="../js/country.js"></script>
+  <script src="../js/profile-setup.js"></script>
+</body>
+</html>

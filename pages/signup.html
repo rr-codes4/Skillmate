@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up or log in · SkillLink</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/signup.css">
+  <link rel="stylesheet" href="../css/extra.css">
+</head>
+<body>
+  <div class="app auth">
+    <aside class="brand">
+      <a class="logo" href="../index.html">SkillLink</a>
+      <img src="../images/pic3.jpg" alt="Illustration of students around a laptop" style="border-radius: 15px;">
+      <div>
+        <h2>Learn from students around the world.</h2>
+        <ul>
+          <li>Teach a skill and learn one back</li>
+          <li>Meet online or near you</li>
+          <li>Choose who you connect with</li>
+        </ul>
+      </div>
+    </aside>
+    <main class="panel">
+      <div class="top-row"><a class="home" href="../index.html">← Home</a><button type="button" class="ghost" data-theme-toggle>Light theme</button></div>
+      <form id="auth" novalidate>
+        <div class="tabs"><button type="button" data-mode="up">Sign up</button><button type="button" data-mode="in">Log in</button></div>
+        <header>
+          <h1 id="heading">Create your account</h1>
+          <p id="sub">It takes about a minute.</p>
+        </header>
+        <button type="button" class="ghost wide" data-google>Continue with Google</button>
+        <div class="divider"><span>or use your email</span></div>
+        <div class="field" data-only="up">
+          <label for="name">Full name</label>
+          <div class="input"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><input id="name" type="text" placeholder="Your name" autocomplete="name"></div>
+          <div class="error" role="alert" data-error="eName" hidden><span></span></div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="error" role="alert" data-error="eEmail" hidden><span></span></div>
+        </div>
+        <div class="field">
+          <label for="pass">Password</label>
+          <div class="input"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pass" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
+          <div class="error" role="alert" data-error="ePass" hidden><span></span></div>
+        </div>
+        <div class="under">
+          <div class="strength" data-only="up"><div class="bar"><div data-meter></div></div><small id="strength">Password strength</small></div>
+          <button type="button" class="link" data-peek>Show password</button>
+        </div>
+        <div class="field" data-only="up">
+          <label for="confirm">Confirm password</label>
+          <div class="input"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="confirm" type="password" placeholder="Type it again" autocomplete="new-password"></div>
+          <div class="error" role="alert" data-error="eConfirm" hidden><span></span></div>
+        </div>
+        <div data-only="up">
+          <label class="agree"><input type="checkbox" id="agree"> I agree to the Terms and Privacy Policy</label>
+          <div class="error" role="alert" data-error="eAgree" hidden><span></span></div>
+        </div>
+        <button type="submit" class="primary" data-submit>Create account</button>
+      </form>
+    </main>
+  </div>
+  <script src="../js/students.js"></script>
+  <script src="../js/account.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/signup.js"></script>
+</body>
+</html>
