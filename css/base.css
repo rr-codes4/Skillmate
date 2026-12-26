@@ -1,0 +1,18 @@
+/* Colours (dark and light themes), page basics, fixed navigation */
+body{margin:0}
+.app{--bg:#080328;--panel:#130a45;--line:#2e1f7a;--muted:#c9c3f0;--input:#100838;--inline:#4a37a8;--chip:#2a1670;--accent:#b78cff;--accent2:#b065ff;--hero1:#150950;--hero2:#2a0d80;--text:#ffffff;--ok:#6ee7a0;}.app.light{--bg:#f5f3ff;--panel:#ffffff;--line:#ddd3fb;--muted:#4b4673;--input:#ffffff;--inline:#8b74d6;--chip:#ede8ff;--accent:#6d14e8;--accent2:#6d14e8;--hero1:#ede8ff;--hero2:#dccfff;--text:#1b1245;--ok:#0f7a42;}
+a{color:var(--text)}a:hover{color:var(--accent)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+.top{position:sticky;top:0;z-index:10;background:var(--bg)}
+.side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;z-index:10;background:var(--bg)}
+@media (max-width:860px){.side{flex-basis:100% !important;height:auto;flex-direction:row !important;align-items:center;gap:12px !important;padding:10px !important;overflow-x:auto}.side nav{flex-direction:row !important;white-space:nowrap}.side .keep{display:none !important}}
+*{box-sizing:border-box}
+button{cursor:pointer}
+.contents{display:contents}
+[hidden]{display:none !important}
+
+/* Profile photo controls and back button */
+.photo-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 16px 16px; }
+.photo-tools button, .back { min-height: 44px; padding: 0 16px; border: 1px solid #9d5cff; border-radius: 12px; background: transparent; color: var(--text); font: 600 14px Inter, sans-serif; }
+.photo-tools p { flex-basis: 100%; margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.back { align-self: flex-start; }

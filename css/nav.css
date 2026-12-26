@@ -1,0 +1,42 @@
+/* Navigation: grouped sidebar on wide screens, tab bar + menu sheet on phones */
+.sidebar { flex: 0 0 248px; position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px 12px 12px; border-right: 1px solid var(--line); background: var(--bg); }
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-title { margin: 10px 0 2px 14px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav-link svg { width: 19px; height: 19px; flex: none; }
+.nav-link:hover { background: var(--chip); }
+.nav-link[aria-current] { background: var(--chip); font-weight: 600; }
+.nav-link[aria-current]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: #9d5cff; }
+.nav-link[aria-current] svg { color: var(--accent); }
+.badge { margin-left: auto; min-width: 20px; padding: 2px 6px; border-radius: 99px; background: #d6246e; color: #fff; font-size: 12px; font-weight: 600; text-align: center; }
+.more { display: none; }
+.me { margin-top: auto; flex: none; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); display: flex; flex-direction: column; gap: 6px; }
+.me a { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.me img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.me a span { display: flex; flex-direction: column; font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.me small { color: var(--muted); }
+.me .logout { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; border: 1px solid var(--inline); border-radius: 10px; background: transparent; color: inherit; font: 600 13px Inter, sans-serif; cursor: pointer; }
+.me .logout:hover { background: var(--chip); }
+.me .logout svg { width: 17px; height: 17px; }
+
+@media (max-width: 860px) {
+  .sidebar { flex: 1 0 100%; position: static; height: auto; overflow: visible; padding: 10px 16px; border: 0; }
+  .nav-title, .sidebar .desk { display: none !important; }
+  .sidebar nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; flex-direction: row; gap: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, .25); }
+  .sidebar nav > .nav-link, .more { flex: 1 1 0; min-width: 0; }
+  .sidebar nav > .nav-link, .more summary { flex-direction: column; justify-content: center; gap: 4px; min-height: 56px; padding: 0 2px; font-size: 11px; }
+  .nav-link:hover, .sidebar nav > .nav-link[aria-current] { background: transparent; }
+  .sidebar nav > .nav-link[aria-current]::before { display: none; }
+  .sidebar nav > .nav-link svg, .more summary svg { width: 22px; height: 22px; box-sizing: content-box; padding: 3px 14px; border-radius: 99px; }
+  .sidebar nav > .nav-link[aria-current] svg, .more summary.here svg, .more[open] summary svg { background: #6d14e8; color: #fff; }
+  .more { display: block; }
+  .more summary { list-style: none; cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more .sheet { position: absolute; left: 10px; right: 10px; bottom: calc(100% + 10px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: var(--panel); border: 1px solid var(--inline); border-radius: 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+  .sheet .nav-link { flex-direction: column; justify-content: center; gap: 6px; min-height: 76px; border: 1px solid var(--line); border-radius: 14px; font-size: 13px; }
+  .sheet .nav-link[aria-current] { background: var(--chip); border-color: #9d5cff; }
+  .sheet .nav-link::before { display: none; }
+  .sheet .logout { grid-column: 1 / -1; flex-direction: row; min-height: 48px; background: transparent; color: inherit; font-family: Inter, sans-serif; cursor: pointer; }
+  .badge { position: absolute; top: 2px; left: 56%; margin: 0; min-width: 16px; padding: 0 4px; font-size: 10px; }
+  body { padding-bottom: 84px; }
+}
